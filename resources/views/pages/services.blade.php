@@ -115,7 +115,7 @@
   <div class="container">
     <div class="cta" data-reveal>
       <span class="eyebrow center" style="color:var(--gold-300)">Better Together</span>
-      <h2 class="mt-2">Bundle &amp; save — the smart way to cover it all</h2>
+      <h2 class="mt-2">The Smart Way to Cover it All</h2>
       <p>Combining your home, auto, life, and business policies with one agent can unlock meaningful discounts and make everything easier to manage. Let's find your savings.</p>
       <div class="cta-actions">
         <a href="/#quote" class="btn btn-gold">Get My Bundle Quote</a>
