@@ -102,12 +102,27 @@
 
       <div class="form-success{{ session('quote_success') ? ' show' : '' }}">
         <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
-        <h2 style="font-size:1.8rem">Thank you!</h2>
-        <p class="lead" style="max-width:440px;margin:12px auto 0">Your quote request is in. Frank will personally review your details and reach out shortly — usually within one business day.</p>
+        <h2>Thank you!</h2>
+        <p>Your quote request is in. Frank will personally review your details and reach out shortly — usually within one business day.</p>
       </div>
     </div>
   </div>
 </section>
+
+@if(session('quote_success'))
+<div class="quote-modal" id="quoteModal" role="dialog" aria-modal="true" aria-labelledby="quoteModalTitle">
+  <div class="quote-modal-card" role="document">
+    <button type="button" class="quote-modal-close" data-modal-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+    <div class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg></div>
+    <h2 id="quoteModalTitle">Quote Request Submitted!</h2>
+    <p>Thank you — your details are in. We've emailed you a confirmation, and Frank will personally review your request and reach out shortly, usually within one business day.</p>
+    <p class="quote-modal-meta">Need to speak with someone sooner? Call <a href="tel:+12487676887">(248)&nbsp;767-6887</a>.</p>
+    <button type="button" class="btn btn-gold quote-modal-ok" data-modal-close>Got it</button>
+  </div>
+</div>
+@endif
 
 <!-- ================= COVERAGE SECTION (tabbed) ================= -->
 <section class="section" id="coverage">

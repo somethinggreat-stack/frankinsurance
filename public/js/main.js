@@ -152,6 +152,39 @@
     });
   });
 
+  /* ---- Quote confirmation modal ---- */
+  var quoteModal = document.getElementById("quoteModal");
+  if (quoteModal) {
+    var lastFocus = document.activeElement;
+    document.body.style.overflow = "hidden";
+
+    var closeModal = function () {
+      quoteModal.classList.add("closing");
+      document.body.style.overflow = "";
+      window.setTimeout(function () {
+        quoteModal.remove();
+        if (lastFocus && lastFocus.focus) lastFocus.focus();
+      }, 200);
+      // Drop the #quote hash so a refresh doesn't re-anchor onto a dismissed modal
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", window.location.pathname);
+      }
+    };
+
+    quoteModal.querySelectorAll("[data-modal-close]").forEach(function (btn) {
+      btn.addEventListener("click", closeModal);
+    });
+    quoteModal.addEventListener("click", function (e) {
+      if (e.target === quoteModal) closeModal();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.contains(quoteModal)) closeModal();
+    });
+
+    var ok = quoteModal.querySelector(".quote-modal-ok");
+    if (ok) ok.focus();
+  }
+
   /* ---- Tabs (coverage) ---- */
   document.querySelectorAll(".tabs").forEach(function (tabs) {
     var btns = tabs.querySelectorAll(".tab-btn");

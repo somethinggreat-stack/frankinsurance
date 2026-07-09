@@ -751,6 +751,58 @@ h1, h2, h3, h4 { font-family: var(--serif); font-weight: 700; line-height: 1.12;
 .form-success.show { display: block; }
 .form-success .tick { width: 66px; height: 66px; border-radius: 50%; background: var(--sand); color: var(--gold-600); display: grid; place-items: center; margin: 0 auto 18px; }
 .form-success .tick svg { width: 30px; height: 30px; }
+/* The card is white, but it sits inside .band — restore dark text over the light surface. */
+.band .form-success h2 { color: var(--ink); font-size: 1.8rem; }
+.band .form-success p { color: var(--muted); max-width: 440px; margin: 12px auto 0; }
+
+/* ---------- Quote confirmation modal ---------- */
+.quote-modal {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-items: center; padding: 20px;
+  background: rgba(4, 26, 61, 0.72); backdrop-filter: blur(4px);
+  animation: quoteModalIn 0.25s ease both;
+}
+.quote-modal.closing { animation: quoteModalOut 0.2s ease both; }
+.quote-modal-card {
+  position: relative; width: 100%; max-width: 480px;
+  background: #fff; color: var(--ink); border-radius: 22px;
+  padding: 44px 32px 32px; text-align: center;
+  box-shadow: 0 30px 80px rgba(4, 26, 61, 0.45);
+  animation: quoteCardIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.quote-modal-card .tick {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: var(--sand); color: var(--gold-600);
+  display: grid; place-items: center; margin: 0 auto 20px;
+}
+.quote-modal-card .tick svg { width: 34px; height: 34px; }
+.quote-modal-card h2 { font-size: 1.7rem; color: var(--ink); margin: 0 0 12px; }
+.quote-modal-card p { color: var(--muted); margin: 0 auto; max-width: 380px; }
+.quote-modal-meta { margin-top: 14px !important; font-size: 0.92rem; }
+.quote-modal-meta a { color: var(--gold-600); font-weight: 600; }
+.quote-modal-ok { margin-top: 26px; width: 100%; justify-content: center; padding: 15px; }
+.quote-modal-close {
+  position: absolute; top: 14px; right: 14px;
+  width: 38px; height: 38px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--muted); cursor: pointer;
+  display: grid; place-items: center; transition: background 0.15s, color 0.15s;
+}
+.quote-modal-close:hover { background: var(--sand); color: var(--ink); }
+.quote-modal-close svg { width: 20px; height: 20px; }
+
+@keyframes quoteModalIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes quoteModalOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes quoteCardIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quote-modal, .quote-modal.closing, .quote-modal-card { animation: none; }
+}
+@media (max-width: 560px) {
+  .quote-modal-card { padding: 40px 22px 26px; border-radius: 18px; }
+  .quote-modal-card h2 { font-size: 1.45rem; }
+}
 
 /* ---------- Info cards / contact ---------- */
 .info-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; display: flex; gap: 18px; align-items: flex-start; box-shadow: var(--shadow-sm); transition: transform 0.4s var(--ease), box-shadow 0.4s; }
