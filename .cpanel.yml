@@ -1,0 +1,44 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/insuranc/public_html/
+    - export PHP=/opt/cpanel/ea-php81/root/usr/bin/php
+    - export COMPOSER=/opt/cpanel/composer/bin/composer
+
+    # --- application code -------------------------------------------------
+    - /bin/cp -R app $DEPLOYPATH
+    - /bin/cp -R bootstrap $DEPLOYPATH
+    - /bin/cp -R config $DEPLOYPATH
+    - /bin/cp -R database $DEPLOYPATH
+    - /bin/cp -R public $DEPLOYPATH
+    - /bin/cp -R resources $DEPLOYPATH
+    - /bin/cp -R routes $DEPLOYPATH
+    - /bin/cp -R tests $DEPLOYPATH
+    - /bin/cp artisan $DEPLOYPATH
+    - /bin/cp composer.json $DEPLOYPATH
+    - /bin/cp composer.lock $DEPLOYPATH
+    - /bin/cp package.json $DEPLOYPATH
+    - /bin/cp phpunit.xml $DEPLOYPATH
+    - /bin/cp vite.config.js $DEPLOYPATH
+    - /bin/cp README.md $DEPLOYPATH
+    - /bin/cp DEPLOY.md $DEPLOYPATH
+
+    # public_html/.htaccess — rewrites the docroot into public/ and blocks dot-files.
+    # It carries the cPanel-generated PHP handler block, so re-copying it is safe.
+    - /bin/cp deploy/public_html.htaccess $DEPLOYPATH.htaccess
+
+    # --- dependencies -----------------------------------------------------
+    - cd $DEPLOYPATH && $PHP $COMPOSER install --no-dev --optimize-autoloader --no-interaction 2>&1 || true
+
+    # --- writable dirs (storage/ + .env are NOT copied; they live on the server)
+    - /bin/mkdir -p $DEPLOYPATH/storage/framework/cache/data $DEPLOYPATH/storage/framework/sessions $DEPLOYPATH/storage/framework/views $DEPLOYPATH/storage/logs $DEPLOYPATH/storage/app/declarations
+    - /bin/chmod -R 775 $DEPLOYPATH/storage $DEPLOYPATH/bootstrap/cache 2>&1 || true
+
+    # --- migrate & warm caches -------------------------------------------
+    - cd $DEPLOYPATH && $PHP artisan config:clear 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan route:clear 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan view:clear 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan migrate --force 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan config:cache 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan route:cache 2>&1 || true
+    - cd $DEPLOYPATH && $PHP artisan view:cache 2>&1 || true

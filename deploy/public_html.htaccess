@@ -1,0 +1,52 @@
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php8_module>
+   php_value error_log "/home/insuranc/logs/php.error.log"
+   php_flag log_errors On
+</IfModule>
+<IfModule lsapi_module>
+   php_value error_log "/home/insuranc/logs/php.error.log"
+   php_flag log_errors On
+</IfModule>
+# END cPanel-generated php ini directives, do not edit
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php81” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php81 .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit
+
+
+# ===================================================================
+# Laravel — the app sits in public_html, the site is served from public/
+# ===================================================================
+
+# 1. Never show a directory listing (kills the "Index of /" page)
+Options -Indexes
+
+# 2. Block every dot-file:  .env  .env.example  .gitignore  .gitattributes …
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# 3. Block project files that must never be downloaded
+<FilesMatch "^(composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|artisan|vite\.config\.js|DEPLOY\.md|README\.md|deploy\.php|app\.zip)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 4. Leave SSL certificate validation (Let's Encrypt) alone
+    RewriteRule ^\.well-known/ - [L]
+
+    # 5. Hard-block direct access to the application folders
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|tests|vendor)($|/) - [F,L]
+
+    # 6. Serve everything else from the public/ folder
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
